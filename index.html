@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mundo Colonial en América</title>
+    <style>
+        :root {
+            /* Paleta de colores vivos y modernos: Azul y Amarillo como base */
+            --bg-color: #F0F8FF; /* Azul muy claro para el fondo */
+            --primary-blue: #007BFF; /* Azul vivo */
+            --light-blue: #40A1FF;
+            --primary-yellow: #FFC107; /* Amarillo vivo */
+            --light-yellow: #FFE066;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --correct-green: #2ECC71;
+            --incorrect-red: #E74C3C;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Tarjetas de sección */
+        .section-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .section-card h2 {
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--primary-yellow);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        /* Cajas de teoría */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .theory-box {
+            background-color: #F8FBFF;
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 8px solid var(--primary-yellow);
+            transition: transform 0.3s ease;
+        }
+
+        .theory-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .tag-blue {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .tag-yellow {
+            background-color: var(--primary-yellow);
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Estilos del Cuestionario */
+        .quiz-section {
+            margin-top: 20px;
+        }
+        
+        .question-block {
+            background-color: var(--white);
+            border: 3px solid #E3F2FD;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .question-block p {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-option {
+            background-color: #F8FBFF;
+            color: var(--text-dark);
+            border: 2px solid var(--light-blue);
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .btn-option:hover {
+            background-color: var(--light-blue);
+            color: var(--white);
+        }
+
+        .btn-option.correct {
+            background-color: var(--correct-green);
+            border-color: var(--correct-green);
+            color: var(--white);
+        }
+
+        .btn-option.incorrect {
+            background-color: var(--incorrect-red);
+            border-color: var(--incorrect-red);
+            color: var(--white);
+        }
+
+        .feedback-text {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* Zona de Redacción */
+        textarea {
+            width: 100%;
+            height: 250px;
+            padding: 20px;
+            border: 4px solid var(--light-blue);
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            resize: vertical;
+            margin-bottom: 20px;
+            background-color: #FFFFFF;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn-ai {
+            background: linear-gradient(135deg, var(--primary-yellow), #FF9800);
+            color: var(--text-dark);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-ai:hover {
+            transform: translateY(-3px);
+        }
+
+        .ai-feedback-box {
+            background-color: #FFFDE7;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            border-left: 8px solid var(--primary-yellow);
+            display: none;
+            font-size: 1.1rem;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🌎 El Mundo Colonial en América</h1>
+        <p>Descubre el engranaje del imperio, las leyes y cómo se vivía en una sociedad muy diferente a la nuestra.</p>
+    </header>
+
+    <!-- 1. TEORÍA INTEGRADA -->
+    <div class="section-card">
+        <h2>🏛️ 1. El Engranaje del Imperio (Instituciones)</h2>
+        <p>Para administrar el vasto territorio conquistado en el Nuevo Mundo, la Corona Española diseñó una estructura burocrática compleja y jerarquizada[cite: 5]. Esta organización se dividía en dos grandes grupos:</p>
+        
+        <div class="theory-grid">
+            <div class="theory-box">
+                <span class="tag-blue">Metropolitanas (En España)</span>
+                <p>Estas eran las autoridades supremas que gobernaban desde Europa[cite: 5].</p>
+                <ul>
+                    <li><strong>El Rey:</strong> Autoridad máxima y absoluta. Todas las tierras de América eran consideradas patrimonio de la Corona de Castilla[cite: 5].</li>
+                    <li><strong>Consejo de Indias (1524):</strong> El órgano más importante después del Rey. Creaba las "Leyes de Indias", proponía funcionarios y era el tribunal supremo de apelación[cite: 5].</li>
+                    <li><strong>Casa de Contratación de Sevilla (1503):</strong> Encargada de la economía. Controlaba el monopolio comercial entre España y América, vigilaba el oro y regulaba quién podía viajar[cite: 5].</li>
+                </ul>
+            </div>
+            
+            <div class="theory-box">
+                <span class="tag-yellow">Residentes (En América)</span>
+                <p>Representaban la autoridad del rey "in situ" y ejecutaban las órdenes[cite: 5].</p>
+                <ul>
+                    <li><strong>El Virreinato:</strong> Máxima división territorial. El Virrey era el representante directo del Rey, con poder político, militar y religioso[cite: 5].</li>
+                    <li><strong>Las Reales Audiencias:</strong> Tribunales de justicia más altos. Formadas por jueces ("oidores") que vigilaban a los virreyes siendo su contrapeso[cite: 5].</li>
+                    <li><strong>Las Capitanías Generales:</strong> Territorios fronterizos o de guerra. Tenían funciones militares para la defensa[cite: 5].</li>
+                    <li><strong>El Cabildo:</strong> Gobierno municipal de las ciudades. ¡Era la única institución donde participaban los criollos![cite: 5].</li>
+                </ul>
+            </div>
+
+            <div class="theory-box" style="grid-column: 1 / -1;">
+                <span class="tag-blue">Leyes y Control</span>
+                <p>El marco legal para el nuevo territorio era el <strong>Derecho Indiano</strong>, un conjunto de reglas jurídicas creadas por España[cite: 5]. Además, impusieron fuertes restricciones estableciendo un monopolio en el <strong>Comercio y Navegación</strong>[cite: 5]. Para evitar funcionarios corruptos, existían estrictos controles como el <em>Juicio de Residencia</em> al terminar el mandato y <em>La Visita</em> (inspección sorpresa)[cite: 5].</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <h2>⚖️ 2. La Pirámide Injusta (Clases Sociales)</h2>
+        <p>La sociedad colonial era muy diferente a la nuestra; el origen de las personas y el color de su piel era lo más importante para saber qué derechos tenían y qué trabajos podían hacer[cite: 4]. Las personas no podían "subir" de una clase a otra fácilmente[cite: 4].</p>
+        
+        <div class="theory-grid">
+            <div class="theory-box">
+                <span class="tag-yellow">Los Privilegiados</span>
+                <ul>
+                    <li><strong>Españoles (peninsulares):</strong> Nacidos en España. Estaban en la cima, tenían todos los privilegios, dueños de grandes tierras y ocupaban los cargos más importantes[cite: 4].</li>
+                    <li><strong>Criollos:</strong> Hijos de españoles nacidos en América[cite: 4]. Tenían tierras y dinero, pero sentían tensión porque no podían ocupar los cargos más altos del gobierno[cite: 4].</li>
+                </ul>
+            </div>
+
+            <div class="theory-box">
+                <span class="tag-blue">Mezclas y Genealogía (Castas)</span>
+                <p>La sangre más blanca era considerada superior, y de las mezclas surgieron las "castas"[cite: 4]:</p>
+                <ul>
+                    <li><strong>Mestizos:</strong> Hijos de españoles + indígenas. Trabajaban como artesanos, peones o sirvientes[cite: 4].</li>
+                    <li><strong>Mulatos:</strong> Hijos de españoles + africanos[cite: 4].</li>
+                    <li><strong>Zambos:</strong> Hijos de indígenas + africanos[cite: 4].</li>
+                </ul>
+            </div>
+
+            <div class="theory-box">
+                <span class="tag-yellow">Explotados y Sin Derechos</span>
+                <ul>
+                    <li><strong>Indígenas:</strong> Pobladores originales. No tenían derecho a educación y eran obligados a trabajar en minas y haciendas, disminuyendo su población[cite: 4].</li>
+                    <li><strong>Negros (Esclavizados):</strong> Traídos a la fuerza desde África. Eran considerados propiedad de sus dueños, no tenían ningún derecho ni recibían pago[cite: 4].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. EJERCICIOS PRÁCTICOS -->
+    <div class="section-card">
+        <h2>🧠 Zona de Práctica (Selección Simple)</h2>
+        <p>Demuestra tu comprensión profunda seleccionando la respuesta correcta. Lee con calma y atención.</p>
+
+        <div id="quiz-container">
+            <!-- Las preguntas se inyectan por JavaScript para mantener el HTML limpio -->
+        </div>
+    </div>
+
+    <!-- 3. ZONA DE REDACCIÓN Y REFLEXIÓN -->
+    <div class="section-card">
+        <h2>✍️ Reto de Reflexión: Habita la Historia</h2>
+        <p><strong>Imagina que eres un habitante de la época colonial</strong> (puedes elegir ser criollo, indígena, mestizo, etc.). Escribe un relato en primera persona contando quién eres, a qué te dedicas y cómo las autoridades o las leyes de la época afectan tus derechos y tu día a día.</p>
+        
+        <textarea id="studentText" placeholder="Empieza tu relato aquí... (Ej: Hola, soy un joven mestizo que trabaja como artesano en la ciudad...)"></textarea>
+        
+        <!-- 4. INTEGRACIÓN IA -->
+        <button class="btn-ai" onclick="analyzeText()">✨ Solicitar revisión del Maestro IA</button>
+        
+        <div class="loader" id="loader">Analizando tu relato a fuego lento... ⏳</div>
+        <div class="ai-feedback-box" id="aiFeedback"></div>
+    </div>
+</div>
+
+<script>
+    // --- LÓGICA DEL CUESTIONARIO (7 Instituciones + 7 Clases Sociales) ---
+    const quizData = [
+        // Tema: Instituciones
+        {
+            q: "1. ¿Qué institución residía en España y se encargaba de controlar el monopolio comercial y vigilar el flujo de metales preciosos?",
+            options: ["El Consejo de Indias", "La Casa de Contratación de Sevilla", "El Cabildo"],
+            correct: 1,
+            feedback: "¡Exacto! La Casa de Contratación (1503) era la autoridad metropolitana encargada de la economía y el comercio[cite: 5]."
+        },
+        {
+            q: "2. ¿Cuál era la máxima división territorial y administrativa en América, donde su líder representaba directamente al Rey?",
+            options: ["El Virreinato", "La Gobernación", "La Capitanía General"],
+            correct: 0,
+            feedback: "¡Muy bien! El Virreinato era liderado por el Virrey, quien tenía poder político, militar y religioso[cite: 5]."
+        },
+        {
+            q: "3. ¿Qué institución colonial era la ÚNICA donde se permitía la participación de los criollos?",
+            options: ["Las Reales Audiencias", "El Consejo de Indias", "El Cabildo (Ayuntamiento)"],
+            correct: 2,
+            feedback: "¡Correcto! El Cabildo administraba la ciudad y allí participaban los criollos y vecinos[cite: 5]."
+        },
+        {
+            q: "4. ¿Quiénes formaban las Reales Audiencias y cuál era su poder especial frente al Virrey?",
+            options: ["Los capitanes, que dirigían el ejército", "Jueces (oidores), que vigilaban a los virreyes como contrapeso", "Sacerdotes, que cobraban los diezmos"],
+            correct: 1,
+            feedback: "¡Excelente! Eran los tribunales de justicia más altos y evitaban que el virrey tuviera poder absoluto[cite: 5]."
+        },
+        {
+            q: "5. ¿Qué órgano metropolitano tenía la función de crear las 'Leyes de Indias'?",
+            options: ["El Consejo de Indias", "La Casa de Contratación", "Las Reales Audiencias"],
+            correct: 0,
+            feedback: "¡Así es! El Consejo de Indias era el órgano más importante después del Rey y tenía funciones legislativas[cite: 5]."
+        },
+        {
+            q: "6. ¿Qué función principal cumplían las Capitanías Generales?",
+            options: ["Organizar grandes fiestas para la corona", "Funciones militares para la defensa en zonas fronterizas o de guerra", "Enseñar a leer a la población en general"],
+            correct: 1,
+            feedback: "¡Correcto! Se ubicaban en lugares con riesgo de ataques y tenían autonomía militar para defenderse[cite: 5]."
+        },
+        {
+            q: "7. ¿Qué nombre recibía el conjunto de reglas jurídicas creadas por España para estructurar el territorio americano?",
+            options: ["Leyes Universales", "El Derecho Indiano", "La Visita"],
+            correct: 1,
+            feedback: "¡Muy bien! El Derecho Indiano era el marco legal aplicado principalmente en las Indias Occidentales[cite: 5]."
+        },
+        // Tema: Clases Sociales
+        {
+            q: "8. En la época colonial, ¿qué determinaba principalmente qué derechos tenía una persona y en qué podía trabajar?",
+            options: ["Su talento y habilidades personales", "El origen (dónde nacían) y el color de su piel", "La cantidad de dinero que lograban ahorrar"],
+            correct: 1,
+            feedback: "¡Exacto! El destino estaba marcado por su nacimiento en esa pirámide injusta[cite: 4]."
+        },
+        {
+            q: "9. ¿Quiénes eran los Criollos?",
+            options: ["Hijos de españoles nacidos en América", "Pobladores originales del territorio", "Nacidos en España que viajaban a gobernar"],
+            correct: 0,
+            feedback: "¡Correcto! Eran blancos y tenían riquezas, pero sentían tensión con los peninsulares[cite: 4]."
+        },
+        {
+            q: "10. ¿Por qué se generaba tanta tensión entre los Criollos y los Españoles (peninsulares)?",
+            options: ["Porque los criollos no querían tener tierras", "Porque a los criollos no se les permitía ocupar los cargos más altos del gobierno", "Porque los españoles los obligaban a vivir en España"],
+            correct: 1,
+            feedback: "¡Muy bien! A pesar de su riqueza, sentían que era injusto no tener los mismos derechos políticos[cite: 4]."
+        },
+        {
+            q: "11. Según la genealogía de la época, ¿qué mezcla originaba a los Zambos?",
+            options: ["Españoles + Indígenas", "Españoles + Africanos", "Indígenas + Africanos"],
+            correct: 2,
+            feedback: "¡Excelente! Eran parte de las 'castas' que se encontraban en la parte baja de la pirámide social[cite: 4]."
+        },
+        {
+            q: "12. ¿Qué grupo social ocupaba la cima absoluta de la pirámide, teniendo todos los privilegios?",
+            options: ["Los Mestizos", "Los Españoles (Peninsulares)", "Los Criollos"],
+            correct: 1,
+            feedback: "¡Así es! Eran dueños de grandes tierras y controlaban el comercio y el ejército[cite: 4]."
+        },
+        {
+            q: "13. ¿De qué mezcla resultaban los Mulatos en la sociedad colonial?",
+            options: ["Españoles + Africanos", "Indígenas + Africanos", "Españoles + Indígenas"],
+            correct: 0,
+            feedback: "¡Correcto! Pertenecían a los grupos de castas resultantes del proceso de mestizaje[cite: 4]."
+        },
+        {
+            q: "14. ¿Cuál era la triste realidad de la población negra traída desde África?",
+            options: ["Trabajaban duro pero recibían un buen salario", "Eran considerados propiedad, no tenían ningún derecho y no recibían pago", "Ocupaban cargos en los Cabildos"],
+            correct: 1,
+            feedback: "¡Correcto! Estaban en lo más bajo de la pirámide y hacían los trabajos más duros como esclavizados[cite: 4]."
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    quizData.forEach((item, index) => {
+        const qBlock = document.createElement('div');
+        qBlock.className = 'question-block';
+        qBlock.id = `qBlock_${index}`;
+
+        const questionText = document.createElement('p');
+        questionText.innerText = item.q;
+        qBlock.appendChild(questionText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-container';
+
+        item.options.forEach((optText, optIndex) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerText = optText;
+            btn.onclick = () => checkAnswer(index, optIndex);
+            optionsDiv.appendChild(btn);
+        });
+
+        qBlock.appendChild(optionsDiv);
+
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = 'feedback-text';
+        feedbackDiv.id = `feedback_${index}`;
+        qBlock.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(qBlock);
+    });
+
+    function checkAnswer(qIndex, selectedOption) {
+        const qBlock = document.getElementById(`qBlock_${qIndex}`);
+        const buttons = qBlock.querySelectorAll('.btn-option');
+        const feedbackDiv = document.getElementById(`feedback_${qIndex}`);
+        const correctIndex = quizData[qIndex].correct;
+
+        // Deshabilitar botones
+        buttons.forEach((btn, i) => {
+            btn.disabled = true;
+            btn.style.cursor = 'default';
+            if (i === correctIndex) {
+                btn.classList.add('correct');
+            } else if (i === selectedOption && selectedOption !== correctIndex) {
+                btn.classList.add('incorrect');
+            }
+        });
+
+        // Mostrar feedback
+        if (selectedOption === correctIndex) {
+            feedbackDiv.style.backgroundColor = '#E8F8F5';
+            feedbackDiv.style.color = '#27AE60';
+        } else {
+            feedbackDiv.style.backgroundColor = '#FDEDEC';
+            feedbackDiv.style.color = '#C0392B';
+        }
+        
+        feedbackDiv.innerText = quizData[qIndex].feedback;
+        feedbackDiv.style.display = 'block';
+    }
+
+    // --- LÓGICA DE SIMULACIÓN IA ---
+    function analyzeText() {
+        const textContent = document.getElementById('studentText').value.trim();
+        const loader = document.getElementById('loader');
+        const feedbackBox = document.getElementById('aiFeedback');
+
+        if(textContent.length < 20) {
+            alert("¡Hola! Necesitas escribir un relato un poco más largo para que pueda analizarlo. ¡Anímate a contar tu historia!");
+            return;
+        }
+
+        // Ocultar feedback y mostrar loader
+        feedbackBox.style.display = 'none';
+        loader.style.display = 'block';
+
+        // Simulación de API (Aquí iría la llamada a la API de OpenAI/Anthropic/Gemini)
+        /*
+        fetch('URL_DE_TU_API', {
+            method: 'POST',
+            body: JSON.stringify({ prompt: textContent })
+        }).then(res => res.json()).then(data => { ... })
+        */
+
+        setTimeout(() => {
+            loader.style.display = 'none';
+            feedbackBox.style.display = 'block';
+            
+            // Respuesta empática y constructiva (Fuego lento y cognitivo)
+            feedbackBox.innerHTML = `
+                <h3 style="margin-top:0; color: var(--primary-blue);">✨ Maestro IA:</h3>
+                <p>¡Hola! Qué maravilloso texto. Leer tu relato ha sido un viaje increíble; lograste <strong>habitar la historia a fuego lento</strong>. Tu forma de ponerte en los zapatos de este personaje demuestra una empatía histórica profunda y deja claro cómo el origen marcaba la vida de las personas en esa pirámide injusta.</p>
+                <p>Para que tu historia atrape aún más a quien la lea, te doy un pequeño consejo para pulirla: Recuerda siempre darle fuerza a los lugares y nombres propios usando letras <strong>Mayúsculas</strong> al inicio. Es un pequeño detalle que hace que tus palabras resuenen con autoridad.</p>
+                <p><strong>Reflexionemos juntos:</strong> Sabiendo que los Criollos solo podían participar en los Cabildos, y que las personas de las castas o indígenas sufrían tantas limitaciones por la Ley... Si tuvieras el poder de cambiar una sola regla del <em>Derecho Indiano</em>, ¿cuál cambiarías para hacer de ese mundo un lugar más justo?</p>
+            `;
+        }, 3000); // 3 segundos de simulación
+    }
+</script>
+
+</body>
+</html>
